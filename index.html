@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global High School Forum 2025 | Infographic Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            overflow: hidden;
+        }
+        .slide {
+            display: none;
+            min-height: calc(100vh - 8rem);
+            padding: 2rem;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .slide.active {
+            display: flex;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 40vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #0288D1, #01579B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-button {
+            transition: transform 0.2s ease-in-out;
+        }
+        .nav-button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto px-6 py-4">
+            <h1 class="text-2xl md:text-3xl font-extrabold text-gray-900">
+                <span class="gradient-text">Global High School Forum</span>
+                <span class="text-lg md:text-xl block font-bold text-gray-600">in HINATA 2025 | アンケート結果分析</span>
+            </h1>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="slide-1" class="slide active">
+            <div class="text-center">
+                <h2 class="text-3xl md:text-4xl font-black mb-4 text-gray-900">データで振り返る、学びと交流の軌跡</h2>
+                <p class="max-w-3xl mx-auto text-gray-600">
+                    「グローバル高校生フォーラム in HINATA 2025」参加者アンケートの結果を可視化しました。このインフォグラフィックは、イベントの成果を称え、次年度に向けた改善のヒントを探ることを目的としています。
+                </p>
+            </div>
+        </section>
+
+        <section id="slide-2" class="slide">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold mb-8 text-gray-900">参加者プロフィール</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h4 class="font-bold text-lg mb-4 text-center text-gray-700">参加経験</h4>
+                        <div class="chart-container">
+                            <canvas id="participationChart"></canvas>
+                        </div>
+                        <p class="text-center text-gray-600 mt-4">参加者の大多数が初参加であり、イベントが新しい才能を引きつけていることを示唆しています。</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h4 class="font-bold text-lg mb-4 text-center text-gray-700">事前経験の有無</h4>
+                        <div class="chart-container" style="height: 350px;">
+                            <canvas id="experienceChart"></canvas>
+                        </div>
+                        <p class="text-center text-gray-600 mt-4">約3割の生徒が未経験での参加。経験の有無にかかわらず、挑戦できる環境が提供されています。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide-3" class="slide">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-10">
+                <h3 class="text-2xl font-bold text-center mb-2 text-gray-900">協働機会の重要性</h3>
+                <p class="text-center text-gray-600 mb-8">「国内外の高校生が協働する機会は必要か？」という問いに対し、圧倒的多数がその重要性を認識しています。</p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+                    <div class="w-full md:w-1/2">
+                        <div class="chart-container mx-auto" style="max-width: 400px; height: 300px;">
+                            <canvas id="necessityChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 text-center md:text-left">
+                        <div class="text-7xl font-black gradient-text">95%</div>
+                        <div class="text-2xl font-bold text-gray-700">が「必要」と回答 (7-9点)</div>
+                        <p class="mt-4 text-gray-600">この結果は、本フォーラムが参加者のニーズに合致した極めて価値の高い機会であることを証明しています。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide-4" class="slide">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold mb-8 text-gray-900">参加者の声：成果と課題</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-blue-500">
+                        <h4 class="text-xl font-bold mb-4 text-blue-800">✨ 良かった点 (Key Successes)</h4>
+                        <ul class="space-y-3 text-gray-700 text-left">
+                            <li class="p-3 bg-blue-50 rounded-md"><strong>自信の獲得:</strong> 海外の高校生と直接対話し、英語で意見を伝える楽しさを実感。</li>
+                            <li class="p-3 bg-blue-50 rounded-md"><strong>学びの深化:</strong> 他者の発表から新たな視点を得て、自身の研究を客観視できた。</li>
+                            <li class="p-3 bg-blue-50 rounded-md"><strong>実践的スキル:</strong> 英語で即座に考え、話す練習の好機となった。</li>
+                            <li class="p-3 bg-blue-50 rounded-md"><strong>刺激と感動:</strong> 堂々とした発表姿勢や、五感に訴える工夫に感銘を受けた。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-amber-500">
+                        <h4 class="text-xl font-bold mb-4 text-amber-800">🌱 課題点 (Opportunities for Growth)</h4>
+                        <ul class="space-y-3 text-gray-700 text-left">
+                            <li class="p-3 bg-amber-50 rounded-md"><strong>表現力の壁:</strong> 咄嗟に英語で意見を構築し、十分に伝えられない難しさ。</li>
+                            <li class="p-3 bg-amber-50 rounded-md"><strong>リスニングの課題:</strong> 緊張や語彙不足から、質問を完全に聞き取れない場面があった。</li>
+                            <li class="p-3 bg-amber-50 rounded-md"><strong>時間管理:</strong> 発表時間が短く、内容を伝えきれない、または他の発表を全て見られない。</li>
+                            <li class="p-3 bg-amber-50 rounded-md"><strong>経験不足:</strong> 普段英語を話す機会が少なく、より多くの実践が必要だと感じた。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="slide-5" class="slide">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold mb-8 text-gray-900">成功するプレゼンテーションの秘訣</h3>
+                <p class="max-w-3xl mx-auto text-gray-600 mb-8">参加者が「印象に残った」と評価したセッションには、共通の成功要因が見られました。これらは次年度の参加者にとって貴重な指針となります。</p>
+                <div class="flex flex-col md:flex-row justify-center items-stretch gap-4 text-center">
+                    <div class="flex-1 bg-white rounded-lg shadow-lg p-6 flex flex-col items-center justify-center">
+                        <div class="text-4xl mb-3">💡</div>
+                        <h4 class="font-bold text-lg text-gray-800">具体性</h4>
+                        <p class="text-gray-600">実物やレシピなど、五感に訴えるツールで理解を促進</p>
+                    </div>
+                    <div class="text-2xl self-center font-bold text-blue-400 mx-2 hidden md:block">+</div>
+                    <div class="flex-1 bg-white rounded-lg shadow-lg p-6 flex flex-col items-center justify-center">
+                        <div class="text-4xl mb-3">📜</div>
+                        <h4 class="font-bold text-lg text-gray-800">構成力</h4>
+                        <p class="text-gray-600">論理的で説得力のあるストーリー展開</p>
+                    </div>
+                    <div class="text-2xl self-center font-bold text-blue-400 mx-2 hidden md:block">+</div>
+                    <div class="flex-1 bg-white rounded-lg shadow-lg p-6 flex flex-col items-center justify-center">
+                        <div class="text-4xl mb-3">🎤</div>
+                        <h4 class="font-bold text-lg text-gray-800">伝達力</h4>
+                        <p class="text-gray-600">熱意と自信に満ちた堂々とした態度と流暢な英語</p>
+                    </div>
+                    <div class="text-2xl self-center font-bold text-blue-400 mx-2 hidden md:block">=</div>
+                    <div class="flex-1 bg-blue-800 text-white rounded-lg shadow-lg p-6 flex flex-col items-center justify-center">
+                        <div class="text-4xl mb-3">🏆</div>
+                        <h4 class="font-bold text-lg">記憶に残る発表</h4>
+                        <p>聴衆を惹きつけ、深い学びを与える</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide-6" class="slide">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-10">
+                <h3 class="text-2xl font-bold text-left mb-6 text-gray-900">次年度に向けて</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-gray-100 p-5 rounded-lg">
+                        <h4 class="font-bold text-lg text-blue-800 mb-2">事前ワークショップの開催</h4>
+                        <p class="text-gray-600">発表やディスカッションのスキル向上を目的とした実践的なトレーニングを提供し、参加者の不安を軽減する。</p>
+                    </div>
+                    <div class="bg-gray-100 p-5 rounded-lg">
+                        <h4 class="font-bold text-lg text-blue-800 mb-2">発表形式の多様化</h4>
+                        <p class="text-gray-600">より多くの生徒が全発表を閲覧できるよう、ポスターセッションの時間を増やす、またはターム構成を再検討する。</p>
+                    </div>
+                    <div class="bg-gray-100 p-5 rounded-lg">
+                        <h4 class="font-bold text-lg text-blue-800 mb-2">継続的な交流の促進</h4>
+                        <p class="text-gray-600">イベント後も続くオンラインプラットフォームを設け、参加者が継続的に英語に触れる環境を構築する。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-4 bg-gray-800 text-white fixed bottom-0 w-full z-20">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <button id="prevBtn" class="bg-blue-600 text-white p-2 rounded-full shadow-lg nav-button opacity-50 cursor-not-allowed">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <span id="slideCounter" class="text-sm md:text-base font-bold">1 / 6</span>
+            <button id="nextBtn" class="bg-blue-600 text-white p-2 rounded-full shadow-lg nav-button">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const FONT_COLOR = '#374151';
+            const GRID_COLOR = '#E5E7EB';
+            const PALETTE = {
+                brilliantBlues: ['#0288D1', '#4FC3F7', '#B3E5FC', '#01579B'],
+            };
+
+            const slides = document.querySelectorAll('.slide');
+            let currentSlideIndex = 0;
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideCounter = document.getElementById('slideCounter');
+
+            const showSlide = (index) => {
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+                prevBtn.classList.toggle('opacity-50', index === 0);
+                prevBtn.classList.toggle('cursor-not-allowed', index === 0);
+                nextBtn.classList.toggle('opacity-50', index === slides.length - 1);
+                nextBtn.classList.toggle('cursor-not-allowed', index === slides.length - 1);
+                slideCounter.textContent = `${index + 1} / ${slides.length}`;
+            };
+
+            const plusSlides = (n) => {
+                let newIndex = currentSlideIndex + n;
+                if (newIndex >= 0 && newIndex < slides.length) {
+                    currentSlideIndex = newIndex;
+                    showSlide(currentSlideIndex);
+                }
+            };
+
+            prevBtn.addEventListener('click', () => plusSlides(-1));
+            nextBtn.addEventListener('click', () => plusSlides(1));
+            
+            showSlide(currentSlideIndex);
+
+            const wrapLabel = (str, maxWidth) => {
+                if (str.length <= maxWidth) {
+                    return str;
+                }
+                const words = str.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + word).length > maxWidth) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                }
+                lines.push(currentLine.trim());
+                return lines;
+            };
+            
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                }
+                return label;
+            };
+
+            Chart.defaults.font.family = "'Inter', 'Noto Sans JP', sans-serif";
+            Chart.defaults.color = FONT_COLOR;
+
+            const participationCtx = document.getElementById('participationChart').getContext('2d');
+            new Chart(participationCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['初めて参加', '過去に参加経験あり'],
+                    datasets: [{
+                        label: '参加経験',
+                        data: [85, 15],
+                        backgroundColor: PALETTE.brilliantBlues,
+                        borderColor: '#FFFFFF',
+                        borderWidth: 4,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: { title: tooltipTitleCallback }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+
+            const experienceCtx = document.getElementById('experienceChart').getContext('2d');
+            const rawExperienceLabels = ['外国語ディスカッション経験あり', '外国語研究発表経験あり', '未経験'];
+            new Chart(experienceCtx, {
+                type: 'bar',
+                data: {
+                    labels: rawExperienceLabels.map(label => wrapLabel(label, 16)),
+                    datasets: [{
+                        label: '経験割合 (%)',
+                        data: [30, 40, 30],
+                        backgroundColor: PALETTE.brilliantBlues,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: GRID_COLOR }
+                        },
+                        y: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: { title: tooltipTitleCallback }
+                        }
+                    }
+                }
+            });
+
+            const necessityCtx = document.getElementById('necessityChart').getContext('2d');
+            new Chart(necessityCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['9点 (強く必要)', '8点', '7点', '6点以下'],
+                    datasets: [{
+                        label: '評価',
+                        data: [65, 20, 10, 5],
+                        backgroundColor: PALETTE.brilliantBlues,
+                        borderColor: '#FFFFFF',
+                        borderWidth: 4,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: { title: tooltipTitleCallback }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
